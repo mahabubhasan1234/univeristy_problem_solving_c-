@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include<cmath>
+#include <vector>
 using namespace std;
 
 static double funcDx(double c1, double b2, double b1, double c2) {
@@ -28,6 +29,17 @@ static void exVal(double& ax, double& ay) {
     ax = ax - ay;
     cout << "After value: " << ax << "," << ay << endl;
 
+}
+
+
+void checkLetter(char inp) {
+    char letters[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for (char c : letters) {
+        if (c == toupper(inp)) {
+            cout << inp << " its letter" << endl;
+            return;
+        }
+    }
 }
 
 int main()
@@ -77,5 +89,99 @@ int main()
         cout << "This solution does not have unique solution" << endl;
 
     }
+
+    {
+        //question 2
+        char inp;
+        cout << "Type a letter or character ";
+        cin >> inp;
+
+
+        checkLetter(inp);
+
+        if (inp == '(' || inp == ')' || inp == '{' || inp == '}' || inp == '[' || inp == ']') {
+            cout << inp << " Its a bracket sign" << endl;
+        }
+        else if (inp == '+' || inp == '-' || inp == '*' || inp == '/') {
+            cout << "its arithmetic" << endl;
+        }
+        else if (inp >= '0' && inp <= '9') {
+            cout << "Digit" << endl;
+        }
+        else if (ispunct(inp)) {
+            cout << "Punctuation" << endl;
+        }
+        else {
+            cout << "Its a symbol" << endl;
+        }
+
+        //question 3: calculator
+        double m, n;
+        char opt;
+        cin >> m >> n >> opt;
+
+        char arr[] = { '+','-','*','/','%' };
+
+        for (char op : arr) {
+
+            if (op == opt) {
+
+                if (op == '+') {
+                    cout << m + n << endl;
+                }
+                else if (op == '-') {
+                    cout << m - n << endl;
+                }
+                else if (op == '*') {
+                    cout << m * n << endl;
+                }
+                else if (op == '/') {
+                    double res = (n != 0) ? m / n : 0;
+                    cout << res << endl;
+                }
+                else if (op == '%') {
+                    int res = (int)m % (int)n;
+                    cout << res << endl;
+                }
+            }
+        }
+
+        //Question 4: max of 4 numbers
+        double q, r1, s1, t;
+        cin >> q >> r1 >> s1 >> t;
+
+        double maxVal = q;
+        if (r1 > maxVal)  maxVal = r1;
+        if (s1 > maxVal)  maxVal = s1;
+        if (t > maxVal)   maxVal = t;
+
+        cout << "max value is: " << maxVal << endl;
+
+        //question 5: max of 6 values
+        int a, b, c, d, e, f;
+        cin >> a >> b >> c >> d >> e >> f;
+
+        vector<int> vr = { a, b, c, d, e, f };
+        int maxVal2 = vr[0];
+
+        for (int i = 0; i < vr.size(); i++) {
+            if (vr[i] > maxVal2) {
+                maxVal2 = vr[i];
+            }
+        }
+
+        cout << "max value is: " << maxVal2 << endl;
+
+        //question 6: ternary 
+        int r2, s2;
+        cin >> r2 >> s2;
+        int mnv = (r2 < s2) ? r2 : s2;
+        cout << mnv << endl;
+
+        //Question 7: uppercase/lowercase convert
+        char d2;
+        cin >> d2;
+        char cvtl = isupper(d2) ? tolower(d2) : toupper(d2);
+        cout << cvtl << endl;
 }
 
