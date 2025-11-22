@@ -3,6 +3,8 @@
 #include <iostream>
 #include<cmath>
 #include <vector>
+#include <map>
+
 using namespace std;
 
 static double funcDx(double c1, double b2, double b1, double c2) {
@@ -183,5 +185,69 @@ int main()
         cin >> d2;
         char cvtl = isupper(d2) ? tolower(d2) : toupper(d2);
         cout << cvtl << endl;
+
+
+        double m, n;    //assign variable
+        char p; //Assign variable for input variable.
+        cout << "Write a two digit: ";
+        cin >> m >> n; //Declare variable for take input value from the keyboard.
+        cout << "write a operator like(+, -, *, /, ^, L, R): ";
+        cin >> p;
+        double result;      //Assign variable for output result.
+
+        //Use switch method 
+        switch (p)
+        {
+        case '+':
+            result = m + n;
+            break;
+        case '-':
+            result = m - n;
+            break;
+        case '*':
+            result = m * n;
+            break;
+        case '/':
+            result = (n != 0) ? m / n : 0;
+            break;
+        case '^':
+            result = pow(m, n);
+            break;
+        case 'L':
+            result = (m < n) ? m : n;
+            break;
+        case 'R':
+            result = (m > n) ? m : n;
+            break;
+
+        default:
+            cout << "Invalid operator";
+            return 0;
+        }
+        cout << "Result: " << result << "\n";
+
+
+
+        //question 2
+        int day, month;    //Assign integer variable for input value.
+        cout << "Write days and month number: ";
+        cin >> day >> month;
+        //store all months of day as key and value using map method
+        map<int, int>dayInMonths = { {1,31},{2,28},{3,31},{4,30},{5,31},{6,30},{7,31},{8,31},{9,30},{10,31},{11,30},{12,31}, };
+        int td = 0;
+        if (day >= 1 && day <= dayInMonths[month] && month >= 1 && month <= 12) {
+
+            //Use for loop to sum of the day according to  input month number
+            for (int i = 1; i < month; i++) {
+                td += dayInMonths[i];
+            };
+
+            td += day;  //adding extra day with total month days
+            cout << "Total days passed: " << td << endl;
+        }
+        else {
+            cout << "Invalid digit";
+        };
+
 }
 
